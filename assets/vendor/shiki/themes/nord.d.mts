@@ -1,0 +1,1 @@
+import { ThemeRegistrationRaw } from './core/index.mjs';declare const reg: ThemeRegistrationRaw;export default reg

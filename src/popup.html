@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Lensel</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="../assets/vendor/katex.min.css" />
+</head>
+
+<body>
+  <div class="popup">
+    <header class="popup__header">
+      <div class="popup__title">
+        <span class="popup__badge">Lensel</span>
+        <h1>Control Center</h1>
+        <p>Choose how Lensel answers and manage your keys.</p>
+      </div>
+      <div class="popup__actions">
+        <button id="extension-toggle" class="icon-button icon-button--power" type="button" aria-label="Disable Lensel"
+          aria-pressed="true" data-enabled="true">
+          <img src="../assets/icons/power.svg" alt="" class="icon-button__img" />
+        </button>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark mode">
+          <img data-icon="moon" src="../assets/icons/moon.svg" alt="Moon icon" class="icon-button__img" />
+          <img data-icon="sun" src="../assets/icons/sun.svg" alt="Sun icon" class="icon-button__img" hidden />
+        </button>
+      </div>
+    </header>
+
+    <main class="popup__main">
+      <section class="popup__card">
+        <h2>Connection</h2>
+        <p class="popup__hint">Paste your OpenAI API key to sync Lensel with your workspace.</p>
+        <form id="settings">
+          <label class="input-label" for="api-key">OpenAI API key</label>
+          <div class="input-group">
+            <input id="api-key" name="api-key" type="password" placeholder="sk-********************************"
+              autocomplete="off" spellcheck="false" required />
+            <button class="ghost" id="toggle-key" type="button" aria-label="Toggle key visibility">Show</button>
+          </div>
+
+          <label class="input-label" for="model">Lensel model</label>
+          <div class="model-select">
+            <select id="model" name="model">
+              <option value="gpt-5">GPT-5</option>
+              <option value="gpt-5-pro">GPT-5 Pro</option>
+              <option value="gpt-5-mini">GPT-5 Mini</option>
+              <option value="gpt-5-nano">GPT-5 Nano</option>
+            </select>
+            <p class="model-hint">Change the default model Lensel uses for summaries and answers.</p>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="save" type="submit">Save changes</button>
+            <button class="ghost" id="open-app" type="button">Open Lensel</button>
+          </div>
+        </form>
+        <p id="status" hidden></p>
+      </section>
+
+      <section class="popup__card popup__card--secondary popup__card--collapsible">
+        <button class="collapsible__header" id="advanced-toggle" type="button" aria-expanded="false"
+          aria-controls="advanced-content">
+          <span>Advanced</span>
+          <svg class="collapsible__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="collapsible__content" id="advanced-content" hidden>
+          <p class="popup__hint">Choose how much of the current page Lensel reads before answering.</p>
+          <label class="input-label" for="context-limit">Page context limit</label>
+          <div class="input-group">
+            <input id="context-limit" name="context-limit" type="number" min="2000" max="100000" step="1000"
+              inputmode="numeric" value="20000" aria-describedby="context-limit-hint" />
+            <span class="input-suffix">characters</span>
+          </div>
+          <p class="context-hint" id="context-limit-hint">≈ 3,300 words (default)</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="popup__footer">
+      <span>Made by <a href="https://www.linkedin.com/in/kaiden-tran/" target="_blank" rel="noopener noreferrer">Kaiden
+          Tran</a></span>
+    </footer>
+  </div>
+
+  <script src="../assets/vendor/katex.min.js"></script>
+  <script src="../assets/vendor/katex.auto-render.min.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>

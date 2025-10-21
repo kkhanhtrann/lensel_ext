@@ -1,0 +1,754 @@
+#__lensel-panel,
+#__lensel-bubble {
+  color-scheme: light dark;
+}
+
+#__lensel-selection-overlay {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 10px;
+  mix-blend-mode: multiply;
+}
+
+#__lensel-bubble {
+  position: fixed;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  z-index: 2147483647;
+  min-width: 240px;
+  max-width: 320px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  box-shadow: 0 20px 36px rgba(15, 23, 42, 0.45);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: transform 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+}
+
+#__lensel-bubble.lensel-visible {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#__lensel-bubble input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 2px 0;
+  outline: none;
+  text-shadow: 0 0 0 rgba(15, 23, 42, 0.8);
+}
+
+body[data-lensel-theme="dark"] #__lensel-bubble input {
+  color: #f8fafc;
+  text-shadow: none;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-bubble input {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+#__lensel-bubble input::placeholder {
+  color: rgba(226, 232, 240, 0.65);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-bubble {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 20px 36px rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-bubble input::placeholder {
+  color: rgba(100, 116, 139, 0.7);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-bubble input {
+  color: #0f172a;
+}
+
+#__lensel-panel {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 360px;
+  max-height: 72vh;
+  display: none;
+  flex-direction: column;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(8, 11, 24, 0.98));
+  color: #e2e8f0;
+  box-shadow: 0 26px 70px rgba(2, 6, 23, 0.55);
+  padding: 20px 22px 22px;
+  gap: 14px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  z-index: 2147483647;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+#__lensel-panel.lensel-panel--visible {
+  display: flex;
+}
+
+#__lensel-panel.lensel-panel--expanded {
+  top: 24px;
+  bottom: 24px;
+  right: 24px;
+  width: clamp(360px, 34vw, 440px);
+  max-height: none;
+}
+
+#__lensel-panel * {
+  box-sizing: border-box;
+}
+
+#__lensel-panel .lensel-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#__lensel-panel .lensel-panel__title {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+#__lensel-panel .lensel-panel__actions {
+  display: flex;
+  gap: 6px;
+}
+
+#__lensel-panel .lensel-button {
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+#__lensel-panel .lensel-button--ghost {
+  background: transparent;
+  color: rgba(226, 232, 240, 0.75);
+  padding: 4px 12px;
+}
+
+#__lensel-panel .lensel-button--ghost:hover {
+  background: rgba(148, 163, 184, 0.16);
+  color: #f8fafc;
+}
+
+#__lensel-panel .lensel-button--primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #f8fafc;
+  padding: 10px 18px;
+  box-shadow: 0 12px 36px rgba(99, 102, 241, 0.4);
+}
+
+#__lensel-panel .lensel-button--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 26px 60px rgba(15, 23, 42, 0.18);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-panel__title {
+  color: #0f172a;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-button--ghost {
+  color: #1f2937;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-button--ghost:hover {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-button--primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+#__lensel-panel .lensel-button--primary:disabled {
+  background: rgba(148, 163, 184, 0.5);
+  cursor: progress;
+  box-shadow: none;
+}
+
+#__lensel-panel .lensel-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  background: rgba(99, 102, 241, 0.08);
+  border-left: 4px solid rgba(99, 102, 241, 0.72);
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #e2e8f0;
+  max-height: 200px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.16);
+}
+
+#__lensel-panel .lensel-highlight__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(129, 140, 248, 0.9);
+}
+
+#__lensel-panel .lensel-highlight__label {
+  font-weight: 600;
+}
+
+#__lensel-panel .lensel-highlight__clear {
+  text-transform: none;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+#__lensel-panel .lensel-highlight[data-empty="true"] .lensel-highlight__actions {
+  color: rgba(148, 163, 184, 0.78);
+}
+
+#__lensel-panel .lensel-highlight__content {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  max-height: 160px;
+}
+
+#__lensel-panel.lensel-panel--expanded .lensel-highlight {
+  max-height: 220px;
+  overflow: visible;
+}
+
+#__lensel-panel.lensel-panel--expanded .lensel-highlight__content {
+  max-height: 180px;
+}
+
+#__lensel-panel .lensel-highlight[data-empty="true"] .lensel-highlight__content {
+  color: rgba(226, 232, 240, 0.52);
+  font-style: italic;
+}
+
+#__lensel-panel .lensel-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  max-height: 220px;
+  padding-right: 6px;
+}
+
+#__lensel-panel.lensel-panel--expanded .lensel-history {
+  max-height: none;
+  flex-grow: 1;
+}
+
+#__lensel-panel .lensel-message {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+}
+
+#__lensel-panel .lensel-message--user {
+  margin-left: 48px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(14, 116, 144, 0.92));
+  color: #f8fafc;
+  align-self: flex-end;
+}
+
+#__lensel-panel .lensel-message--assistant {
+  margin-right: 48px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  align-self: flex-start;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* Thinking animation for streaming messages */
+#__lensel-panel .lensel-message--assistant.lensel-streaming .lensel-thinking-dots::after {
+  content: '.';
+  animation: lensel-thinking 1.5s infinite;
+}
+
+@keyframes lensel-thinking {
+  0% {
+    content: '.';
+  }
+
+  33% {
+    content: '..';
+  }
+
+  66% {
+    content: '...';
+  }
+
+  100% {
+    content: '.';
+  }
+}
+
+#__lensel-panel .lensel-message--assistant h1,
+#__lensel-panel .lensel-message--assistant h2,
+#__lensel-panel .lensel-message--assistant h3,
+#__lensel-panel .lensel-message--assistant h4,
+#__lensel-panel .lensel-message--assistant h5,
+#__lensel-panel .lensel-message--assistant h6 {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: #e0f2fe;
+}
+
+#__lensel-panel .lensel-message--assistant p {
+  margin: 0 0 8px;
+}
+
+#__lensel-panel .lensel-message--assistant ul {
+  margin: 0 0 8px 16px;
+  padding: 0;
+  list-style: disc;
+}
+
+#__lensel-panel .lensel-message--assistant li {
+  margin: 0 0 6px;
+}
+
+#__lensel-panel .lensel-message--assistant li[data-indent-level="1"] {
+  margin-left: 16px;
+}
+
+#__lensel-panel .lensel-message--assistant li[data-indent-level="2"] {
+  margin-left: 28px;
+}
+
+#__lensel-panel .lensel-message--assistant li[data-indent-level="3"] {
+  margin-left: 40px;
+}
+
+#__lensel-panel .lensel-message--assistant li[data-indent-level="4"],
+#__lensel-panel .lensel-message--assistant li[data-indent-level="5"],
+#__lensel-panel .lensel-message--assistant li[data-indent-level="6"] {
+  margin-left: 52px;
+}
+
+#__lensel-panel .lensel-message--assistant blockquote {
+  margin: 0 0 8px;
+  padding-left: 12px;
+  border-left: 3px solid rgba(148, 163, 184, 0.4);
+  color: rgba(226, 232, 240, 0.85);
+  font-style: italic;
+}
+
+#__lensel-panel .lensel-message--assistant code {
+  background: rgba(15, 23, 42, 0.5);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+#__lensel-panel pre {
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  tab-size: 4;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+#__lensel-panel pre.lensel-code-block {
+  border: none;
+}
+
+#__lensel-panel pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  white-space: pre;
+  color: inherit;
+}
+
+#__lensel-panel .lensel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#__lensel-panel .lensel-input {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  min-height: 96px;
+  resize: vertical;
+  color: #f8fafc;
+  background: rgba(8, 11, 24, 0.82);
+  box-shadow: inset 0 8px 18px rgba(2, 6, 23, 0.45);
+  width: 100%;
+}
+
+#__lensel-panel.lensel-panel--expanded .lensel-input {
+  min-height: 120px;
+}
+
+#__lensel-panel .lensel-input:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.65);
+  outline-offset: 2px;
+}
+
+#__lensel-panel .lensel-input::placeholder {
+  color: rgba(226, 232, 240, 0.45);
+}
+
+#__lensel-panel .lensel-form__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#__lensel-panel .lensel-form__controls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#__lensel-panel .lensel-form__controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+#__lensel-panel .lensel-reread-note {
+  font-size: 11px;
+  color: #a78bfa;
+  font-weight: 500;
+  padding: 4px 8px;
+  background-color: rgba(139, 92, 246, 0.12);
+  border-radius: 6px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  animation: lensel-fade-in 200ms ease;
+  line-height: 1.3;
+  max-width: 200px;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-note {
+  color: #7c3aed;
+  background-color: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.15);
+}
+
+@keyframes lensel-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#__lensel-panel .lensel-reread-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px 4px 4px;
+  border-radius: 8px;
+  transition: background-color 140ms ease;
+}
+
+#__lensel-panel .lensel-reread-label:hover {
+  background-color: rgba(99, 102, 241, 0.08);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-label:hover {
+  background-color: rgba(99, 102, 241, 0.06);
+}
+
+#__lensel-panel .lensel-reread-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+#__lensel-panel .lensel-toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  background-color: rgba(148, 163, 184, 0.3);
+  border-radius: 20px;
+  transition: background-color 200ms ease;
+  flex-shrink: 0;
+}
+
+#__lensel-panel .lensel-toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: transform 200ms ease, background-color 200ms ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#__lensel-panel .lensel-reread-checkbox:checked+.lensel-toggle-switch {
+  background-color: #6366f1;
+}
+
+#__lensel-panel .lensel-reread-checkbox:checked+.lensel-toggle-switch::after {
+  transform: translateX(16px);
+}
+
+#__lensel-panel .lensel-reread-label:hover .lensel-toggle-switch {
+  background-color: rgba(148, 163, 184, 0.4);
+}
+
+#__lensel-panel .lensel-reread-label:hover .lensel-reread-checkbox:checked+.lensel-toggle-switch {
+  background-color: #7c3aed;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-toggle-switch {
+  background-color: rgba(148, 163, 184, 0.25);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-toggle-switch::after {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-checkbox:checked+.lensel-toggle-switch {
+  background-color: #6366f1;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-label:hover .lensel-toggle-switch {
+  background-color: rgba(148, 163, 184, 0.35);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-label:hover .lensel-reread-checkbox:checked+.lensel-toggle-switch {
+  background-color: #4f46e5;
+}
+
+#__lensel-panel .lensel-reread-text {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 500;
+  line-height: 1;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-reread-text {
+  color: #64748b;
+}
+
+
+
+#__lensel-panel .lensel-loader {
+  width: 27px;
+  aspect-ratio: 1;
+  --_c: no-repeat radial-gradient(farthest-side, #60a5fa 92%, #0000);
+  background:
+    var(--_c) top,
+    var(--_c) left,
+    var(--_c) right,
+    var(--_c) bottom;
+  background-size: 10px 10px;
+  animation: lensel-spin 1s infinite;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+#__lensel-panel .lensel-loader[data-active="true"] {
+  opacity: 1;
+}
+
+@keyframes lensel-spin {
+  to {
+    transform: rotate(.5turn);
+  }
+}
+
+#__lensel-panel .lensel-status {
+  font-size: 12px;
+  color: #93c5fd;
+  min-height: 18px;
+}
+
+#__lensel-panel .lensel-status[data-tone="error"] {
+  color: #f87171;
+}
+
+#__lensel-panel .lensel-status[data-tone="success"] {
+  color: #34d399;
+}
+
+body[data-lensel-theme="dark"] #__lensel-panel {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(99, 102, 241, 0.24);
+  color: #e2e8f0;
+}
+
+body[data-lensel-theme="dark"] #__lensel-panel .lensel-highlight {
+  background: rgba(99, 102, 241, 0.08);
+  border-left-color: rgba(99, 102, 241, 0.72);
+  color: #e2e8f0;
+}
+
+body[data-lensel-theme="dark"] #__lensel-panel .lensel-message--assistant {
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-highlight {
+  background: rgba(59, 130, 246, 0.08);
+  border-left-color: rgba(59, 130, 246, 0.7);
+  color: #0f172a;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-highlight__actions {
+  color: rgba(59, 130, 246, 0.85);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-highlight[data-empty="true"] .lensel-highlight__actions {
+  color: rgba(100, 116, 139, 0.75);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-highlight__content {
+  color: #1f2937;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-highlight[data-empty="true"] .lensel-highlight__content {
+  color: rgba(100, 116, 139, 0.8);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-message--assistant {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.25);
+  color: #0f172a;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-message--assistant code {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1e3a8a;
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel pre {
+  background: #f3f4f6;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+body:not([data-lensel-theme="dark"]) #__lensel-panel .lensel-message--user {
+  background: linear-gradient(135deg, #4338ca, #2563eb);
+}
+
+body[data-lensel-theme="light"] #__lensel-panel .lensel-panel__header span {
+  color: #0f172a;
+}
+
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h1,
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h2,
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h3,
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h4,
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h5,
+body[data-lensel-theme="light"] #__lensel-panel .lensel-message--assistant h6 {
+  color: #1f2937;
+}
+
+/* ============================================
+   PURE HTML MATH RENDERING STYLES
+   No external libraries needed!
+   ============================================ */
+.lensel-math-inline {
+  display: inline;
+  font-style: italic;
+  font-family: 'Times New Roman', 'Cambria Math', serif;
+  font-size: 1.05em;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.lensel-math-display {
+  display: block;
+  font-style: italic;
+  font-family: 'Times New Roman', 'Cambria Math', serif;
+  font-size: 1.2em;
+  text-align: center;
+  margin: 0.8em 0;
+  padding: 0.5em;
+  color: inherit;
+}
+
+/* Make subscripts and superscripts look good */
+.lensel-math-inline sub,
+.lensel-math-inline sup,
+.lensel-math-display sub,
+.lensel-math-display sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.lensel-math-inline sup,
+.lensel-math-display sup {
+  top: -0.5em;
+}
+
+.lensel-math-inline sub,
+.lensel-math-display sub {
+  bottom: -0.25em;
+}

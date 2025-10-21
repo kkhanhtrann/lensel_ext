@@ -1,0 +1,1 @@
+import { LanguageRegistration } from './core/index.mjs';declare const reg: LanguageRegistration[];export default reg
